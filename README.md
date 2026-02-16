@@ -71,3 +71,7 @@ export default defineConfig([
   },
 ])
 ```
+
+# Asset Packs:
+
+https://humblepixel.itch.io/pocket-inventory-series-5-player-status

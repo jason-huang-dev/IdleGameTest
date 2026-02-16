@@ -1,12 +1,12 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button, Tooltip } from "@mui/material";
+import { useId } from "react";
 import { ICON_BUTTONS } from "../mvc/hud.config";
 import type { ModalKey } from "../types";
 import {
   getNavButtonSx,
-  getNavIconSx,
-  getNavLabelSx,
+  navIconSx,
   navStripContainerSx,
-  navStripFrameSx,
+  navStripInnerSx,
 } from "./HudNavStrip.styles";
 
 type HudNavStripProps = {
@@ -15,23 +15,30 @@ type HudNavStripProps = {
 };
 
 export function HudNavStrip({ activeModal, onSelect }: HudNavStripProps) {
+  const idBase = useId().replace(/:/g, "-");
+
   return (
     <Box sx={navStripContainerSx}>
-      <Box sx={navStripFrameSx}>
-        {ICON_BUTTONS.map((btn, index) => {
+      <Box role="tablist" aria-label="Wizard navigation" sx={navStripInnerSx}>
+        {ICON_BUTTONS.map((btn) => {
           const isActive = activeModal === btn.key;
+          const buttonId = `${idBase}-${btn.key}`;
           return (
-            <Button
-              key={btn.key}
-              data-modal-toggle="true"
-              onClick={() => onSelect(btn.key)}
-              variant="text"
-              disableRipple
-              sx={getNavButtonSx(isActive, index < ICON_BUTTONS.length - 1)}
-            >
-              <Box component="img" src={btn.icon} alt={btn.label} sx={getNavIconSx(isActive)} />
-              <Typography sx={getNavLabelSx(isActive)}>{btn.label}</Typography>
-            </Button>
+            <Tooltip key={btn.key} title={btn.label} placement="bottom" enterDelay={150} arrow>
+              <Button
+                id={buttonId}
+                role="tab"
+                aria-label={btn.label}
+                aria-selected={isActive}
+                aria-controls={`${buttonId}-panel`}
+                data-modal-toggle="true"
+                disableRipple
+                onClick={() => onSelect(isActive ? null : btn.key)}
+                sx={getNavButtonSx(isActive)}
+              >
+                <Box component="img" src={btn.icon} alt={btn.label} sx={navIconSx} />
+              </Button>
+            </Tooltip>
           );
         })}
       </Box>

@@ -30,14 +30,10 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const fallbackRuntime: QuestRuntimeState = { level: 0, elapsed: 0, isActive: false };
 
 const panelWrapperSx: SxProps<Theme> = {
-  width: { xs: "100%", md: "92%" },
+  width: "100%",
   mx: "auto",
-  background: "linear-gradient(135deg, rgba(7,9,20,0.92), rgba(14,18,36,0.82))",
-  borderRadius: 5,
-  border: "1px solid rgba(255,255,255,0.12)",
-  boxShadow: "0 38px 120px rgba(0,0,0,0.55)",
-  backdropFilter: "blur(18px)",
-  p: { xs: 2, md: 3 },
+  px: { xs: 1, md: 2 },
+  py: { xs: 1, md: 1.5 },
 };
 
 const contentGridSx: SxProps<Theme> = {

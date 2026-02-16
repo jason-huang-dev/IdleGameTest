@@ -2,14 +2,10 @@ import { Box, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 
 const magicPanelWrapperSx: SxProps<Theme> = {
-  width: { xs: "100%", md: "92%" },
+  width: "100%",
   mx: "auto",
-  background: "linear-gradient(135deg, rgba(9,12,28,0.92), rgba(12,16,34,0.85))",
-  borderRadius: 5,
-  border: "1px solid rgba(255,255,255,0.12)",
-  boxShadow: "0 38px 120px rgba(0,0,0,0.55)",
-  backdropFilter: "blur(18px)",
-  p: { xs: 2, md: 3 },
+  px: { xs: 1, md: 2 },
+  py: { xs: 1, md: 1.5 },
 };
 
 const magicGridSx: SxProps<Theme> = {
